@@ -18,7 +18,7 @@ Placeholders are replaced in the content of every execution line and in `express
 | `{date}` | Server date, `YYYY-MM-DD`. |
 | `{random:min:max}` | A random whole number between `min` and `max`, both included. |
 
-Other plugins can register more placeholders (see [Developer API](Developer-API)).
+Other plugins can register more placeholders (see [Developer API](Developer-API)), and if **PlaceholderAPI for Endstone** is installed, its `{identifier:params}` placeholders work too (see [Integrations](Integrations)).
 
 ## Rules
 

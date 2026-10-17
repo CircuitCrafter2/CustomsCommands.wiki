@@ -7,11 +7,13 @@ Both are set per command, in the editor (**Manage Conditions**, **Set Cooldown**
 When a player uses a command, the plugin checks, in this order:
 
 1. **Cooldown**: still waiting? The player is told how long.
-2. **Conditions**: all must be met, otherwise the player gets the condition's message.
-3. **Rendering**: placeholders and arguments are validated.
-4. Only then the cooldown **starts** and the executions run.
+2. **[Usage limit](Usage-Limits)**: used up? The player is told.
+3. **[Argument rules](Argument-Rules)**: an argument isn't allowed? The player is told.
+4. **Conditions** of the command: all must be met, otherwise the player gets the condition's message.
+5. **Rendering**: placeholders and arguments are validated, and the lines whose own conditions aren't met are left out.
+6. Only then the cooldown **starts**, the usage counter goes up and the executions run.
 
-So a refused command never consumes the cooldown.
+So a refused command never consumes the cooldown or a use. If every line was left out, the player sees `Nothing happened.` and nothing is consumed.
 
 ## Cooldowns
 
@@ -49,6 +51,10 @@ The player must have the permission node written in the content, for example `my
 Other plugins can add condition types (see [Developer API](Developer-API)); they appear in the **Type** list when you add a condition.
 
 An **unknown type denies the command** (and logs an error), so a missing plugin never opens a door by accident.
+
+## Conditions on one line
+
+Each execution line can have its own conditions (click the execution, then **Conditions**). They use the same types and rules as the command's conditions, with one difference: **when they aren't met, the line is skipped silently** instead of cancelling the command, and the other lines still run. They are checked when the command starts, before any `delay`.
 
 ## Example
 

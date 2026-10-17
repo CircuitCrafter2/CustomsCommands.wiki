@@ -10,6 +10,10 @@
 - [Execution Types](Execution-Types)
 - [Placeholders](Placeholders)
 - [Conditions and Cooldowns](Conditions-and-Cooldowns)
+- [Argument Rules](Argument-Rules)
+- [Usage Limits](Usage-Limits)
+- [Export and Import](Export-and-Import)
+- [Translations](Translations)
 
 **Reference**
 - [Configuration](Configuration)
@@ -17,6 +21,7 @@
 - [Security](Security)
 
 **More**
+- [Integrations](Integrations)
 - [Developer API](Developer-API)
 - [Troubleshooting](Troubleshooting)
 - [Changelog](Changelog)

@@ -4,6 +4,8 @@ A command's **functionality** is a list of lines. Each line has a **type** and a
 
 Before anything runs, **every line is rendered and checked** (placeholders replaced, arguments validated). If one line is refused, **nothing is executed**, not even the lines before it.
 
+Each line can also have its **own conditions** and the lines can be **reordered**: see [Command Manager](Command-Manager) and [Conditions and Cooldowns](Conditions-and-Cooldowns).
+
 ## Built-in types
 
 | Type | What it does | Example content |
@@ -16,7 +18,14 @@ Before anything runs, **every line is rendered and checked** (placeholders repla
 | `popup` | Shows a popup above the hotbar. | `Hello {player}` |
 | `delay` | Waits N seconds before the **following** lines. | `5` |
 
-Other plugins can add more types (see [Developer API](Developer-API)). They appear after the built-in ones in the **Select Execution** list.
+Plugins that CustomsCommands works with add their own types, listed under **Dependencies »** when you add an execution:
+
+| Plugin | Types |
+|---|---|
+| StonePerms | `stoneperms_group_add`, `stoneperms_group_remove`, `stoneperms_permission_set`, `stoneperms_permission_unset`, `stoneperms_promote` |
+| MediaPlayer | `media_play`, `media_pause`, `media_resume`, `media_stop` |
+
+See [Integrations](Integrations). Other plugins can add types too (see [Developer API](Developer-API)); they appear after the built-in ones, or under **Dependencies »** if they declare a group.
 
 ## `command` or `player_command`?
 

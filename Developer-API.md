@@ -50,6 +50,8 @@ class MyPlugin(Plugin):
 
 ## Rules
 
+- **`group`**: `register_execution(name, callback, strict=False, group="My Plugin")` lists your type under **Dependencies »** in the editor, with the others from your plugin (letters, digits, spaces, `_` and `-`, 32 characters max).
+
 - **Execution names**: `command` is reserved. Names must be unique.
 - **Placeholder identifiers**: can't be `player`, a number, or start with `score:` or `random:`, and can't contain `{` or `}`. They must be unique.
 - **Condition names**: must be unique. If a condition's callback raises an error, the command is **denied** and the error is logged.
@@ -65,6 +67,10 @@ cc.register_execution("run_as_console", self.run, strict=True)
 ```
 
 Strict executions get the same protection as the built-in `command` type (see [Security](Security)). Whatever the mode, treat `args` as untrusted input.
+
+## Using it from your plugin
+
+Declare CustomsCommands as an optional dependency of your plugin (`soft_depend = ["customscommands"]`) so it is loaded first, and check for `None` as in the example above.
 
 ## Legacy discovery (deprecated)
 

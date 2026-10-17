@@ -4,13 +4,13 @@ This tutorial creates a `/daily` command that gives a reward once an hour per pl
 
 ## 1. Open the manager
 
-Type `/commands` (aliases: `/cmds`, `/cmdmanager`, `/commandmanager`). The form lists **Add Command**, **Remove Command**, then one button per existing command.
+Type `/commands` (aliases: `/cmds`, `/cmdmanager`, `/commandmanager`). The form lists **Add Command**, **Remove Command**, **Search**, **Export / Import**, then one button per existing command (a page at a time).
 
 ## 2. Create the command
 
 Choose **Add Command**. A menu with these buttons opens:
 
-`Set Name` · `Set Description` · `Manage Usages` · `Manage Aliases` · `Manage Permissions` · `Set Cooldown` · `Manage Conditions` · `Functionality` · `Submit`
+`Set Name` · `Set Description` · `Manage Usages` · `Manage Aliases` · `Manage Permissions` · `Set Cooldown` · `Set Usage Limit` · `Manage Arguments` · `Manage Conditions` · `Functionality` · `Submit`
 
 1. **Set Name** → `daily` (letters, digits and `_` only).
 2. **Set Description** → `Claim your hourly reward.`
